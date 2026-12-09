@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Trip — Dashboard Wisata</title>
+<meta name="claude:search" content="Website Data Trip: dashboard interaktif pariwisata Indonesia untuk Bali, Yogyakarta, dan Malang berdasarkan 52.930 ulasan TripAdvisor. Pengguna memfilter grafik transaksi, kepuasan, musim, asal wisatawan, dan klaster K-Means, serta mencoba sistem rekomendasi objek wisata. Logonya pesawat dengan bar chart di atasnya. Bergaya situs travel dengan ilustrasi gunung, danau, sawah, dan gapura, warna hijau hutan dan oranye.">
+<meta name="description" content="Dashboard interaktif & sistem rekomendasi wisata Bali, Yogyakarta, dan Malang dari data TripAdvisor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+  <a class="brand" href="#beranda" aria-label="Data Trip, ke beranda">
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--forest2)"/><rect x="15" y="15" width="4.6" height="8" rx="1.4" fill="#F6B26B"/><rect x="21.7" y="11" width="4.6" height="12" rx="1.4" fill="#F29A45"/><rect x="28.4" y="6.5" width="4.6" height="16.5" rx="1.4" fill="var(--orange)"/><g fill="#fff" transform="rotate(-10 24 34)"><path d="M9.5 32.4H35.5Q41.5 32.4 41.5 34Q41.5 35.6 35.5 35.6H9.5Q8 34 9.5 32.4Z"/><path d="M19.5 32.6 14.6 25.6H18.2L26.6 32.6Z"/><path d="M19.5 35.4 14.6 42.4H18.2L26.6 35.4Z"/><path d="M10.6 32.6 8.4 28.6H10.4L13.8 32.6Z"/><path d="M10.6 35.4 8.4 39.4H10.4L13.8 35.4Z"/></g></svg>
+    <span><b>Data Trip</b><small>Data. Destinasi. Rekomendasi.</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#beranda" class="on">Beranda</a>
+    <a href="#destinasi">Destinasi</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#rekomendasi">Rekomendasi</a>
+    <a href="#klaster">Tipologi Objek</a>
+    <a href="#tentang">Tentang Data</a>
+  </nav>
+  <button class="iconbtn menu" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda">
+  <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE5EA"/><stop offset=".7" stop-color="#F5EAD6"/></linearGradient>
+      <linearGradient id="vol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA9A0"/><stop offset="1" stop-color="#4E6E66"/></linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB8B4"/><stop offset="1" stop-color="#1F7C83"/></linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#FFE6B0"/><stop offset=".45" stop-color="#FFD08A" stop-opacity=".8"/><stop offset="1" stop-color="#FFD08A" stop-opacity="0"/></radialGradient>
+      <g id="palm"><path d="M0 0 Q6 -60 -4 -130" stroke="#3B2F25" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <g fill="#24503A"><path d="M-4 -130 Q-50 -140 -78 -110 Q-44 -126 -4 -124Z"/><path d="M-4 -130 Q40 -150 76 -118 Q36 -132 -4 -124Z"/><path d="M-4 -130 Q-30 -170 -64 -168 Q-28 -150 -6 -126Z"/><path d="M-4 -130 Q20 -176 56 -170 Q22 -152 -2 -126Z"/><path d="M-4 -130 Q-2 -170 6 -184 Q4 -150 -2 -128Z"/></g></g>
+    </defs>
+    <rect width="1440" height="640" fill="url(#sky)"/>
+    <circle cx="1130" cy="150" r="150" fill="url(#sun)"/>
+    <path d="M0 360 L180 260 L330 330 L520 230 L700 320 L860 250 L1040 330 L1220 240 L1440 320 V640 H0Z" fill="#B8CEC8" opacity=".8"/>
+    <!-- gunung api -->
+    <path d="M700 440 L930 170 Q975 140 1020 168 L1290 440Z" fill="url(#vol)"/>
+    <path d="M930 170 Q975 140 1020 168 L1000 200 L985 185 L968 214 L952 190 L940 206Z" fill="#E9EFEC"/>
+    <path d="M968 214 L940 300 M985 185 L1000 290 M952 190 L905 280" stroke="#B9CBC5" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <g fill="#fff" opacity=".85"><circle cx="980" cy="120" r="26"/><circle cx="1010" cy="96" r="30"/><circle cx="1052" cy="78" r="24"/><circle cx="1090" cy="66" r="18"/></g>
+    <!-- bukit -->
+    <path d="M0 430 Q160 360 330 410 T700 400 T1060 420 T1440 390 V640 H0Z" fill="#5C8C66"/>
+    <path d="M520 450 Q700 400 900 440 T1440 430 V640 H520Z" fill="#477A55"/>
+    <!-- danau -->
+    <path d="M300 470 Q760 440 1440 465 V560 Q900 590 300 560Z" fill="url(#lake)"/>
+    <g stroke="#BEE7E3" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M640 492h90M820 510h140M1000 488h70M700 534h60M1120 520h110"/></g>
+    <path d="M820 480 L1020 480 L960 540Z" fill="#3E6A63" opacity=".25"/>
+    <!-- jukung -->
+    <g transform="translate(760 500)"><path d="M-46 0 Q0 16 46 0 Q40 10 0 12 Q-40 10 -46 0Z" fill="#F08A24"/><path d="M-60 6 Q0 20 60 6" stroke="#2C2C2C" stroke-width="2" fill="none"/><path d="M0 -4 V-58 L30 -8Z" fill="#FFF4E6"/><path d="M0 -4 V-58" stroke="#3B2F25" stroke-width="3"/></g>
+    <!-- sawah terasering -->
+    <g stroke="#55803F" stroke-width="3">
+      <path d="M0 470 Q180 440 380 500 Q460 525 520 640 H0Z" fill="#A9CB6B"/>
+      <path d="M0 515 Q190 488 360 540 Q430 565 470 640 H0Z" fill="#94BD58"/>
+      <path d="M0 560 Q170 538 320 580 Q380 600 400 640 H0Z" fill="#7FAF4A"/>
+      <path d="M0 604 Q120 590 250 620 L270 640 H0Z" fill="#6EA03F"/>
+    </g>
+    <use href="#palm" transform="translate(420 520) scale(1.1)"/>
+    <use href="#palm" transform="translate(486 540) scale(.8)"/>
+    <!-- candi bentar -->
+    <g transform="translate(1250 600)" fill="#4A3F36">
+      <path d="M-118 0 V-60 H-110 V-96 H-102 V-128 H-94 V-160 H-86 V-190 H-78 V-214 H-70 V-230 H-62 V0Z"/>
+      <path d="M118 0 V-60 H110 V-96 H102 V-128 H94 V-160 H86 V-190 H78 V-214 H70 V-230 H62 V0Z"/>
+      <path d="M-118 -60 H-62 M-110 -96 H-62 M-102 -128 H-62 M118 -60 H62 M110 -96 H62 M102 -128 H62" stroke="#6B5B4C" stroke-width="3"/>
+      <rect x="-150" y="-6" width="300" height="10" fill="#3A322B"/>
+    </g>
+    <use href="#palm" transform="translate(1390 610) scale(1.25)"/>
+  </svg>
+  <div class="hero-in">
+    <p class="kicker">Jelajahi Indonesia</p>
+    <h1>Temukan destinasi.<br><span class="u">Rencanakan dengan data.</span></h1>
+    <p class="lead">Dashboard interaktif dari <b id="heroN">52.930</b> ulasan TripAdvisor di Bali, Yogyakarta, dan Malang — lengkap dengan sistem rekomendasi objek wisata yang paling memuaskan wisatawan seperti kamu.</p>
+    <a class="btn orange" href="#dashboard">Buka Dashboard <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+
+  <form class="search" id="quickForm" aria-label="Cari rekomendasi cepat">
+    <label class="fld"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span><b>Bulan kunjungan</b><select id="qMonth"></select></span></label>
+    <label class="fld"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.7.2 4.5 2 5 5"/></svg>
+      <span><b>Jenis perjalanan</b><select id="qMode"></select></span></label>
+    <label class="fld"><svg viewBox="0 0 24 24"><path d="M3 20 9.5 8l4 7 2.5-4L21 20Z"/><circle cx="17" cy="6" r="2"/></svg>
+      <span><b>Kategori wisata</b><select id="qCat"></select></span></label>
+    <button class="btn forest" type="submit">Cari Rekomendasi <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </form>
+</section>
+
+<!-- ============ KPI STRIP ============ -->
+<section class="wrap">
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+  <p class="filnote" id="kpiNote"></p>
+</section>
+
+<!-- ============ DESTINASI ============ -->
+<section class="wrap band" id="destinasi">
+  <div class="sec-h">
+    <h2>Destinasi dalam data <svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15Z"/><path d="M5 19 13 11"/></svg></h2>
+    <a class="more" href="#dashboard">Lihat dashboard lengkap →</a>
+  </div>
+  <div class="dest-grid" id="destCards"></div>
+
+  <div class="chips" id="chipRow" role="group" aria-label="Filter cepat kategori & jenis perjalanan"></div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="band dash" id="dashboard">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><p class="kicker">Dashboard interaktif</p><h2>Ke mana, kapan, dan seberapa puas wisatawan?</h2></div>
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="fgroup"><span class="flab">Destinasi</span><div class="toggles" id="fDest"></div></div>
+      <label class="fgroup"><span class="flab">Kategori</span><select id="fCat"></select></label>
+      <label class="fgroup"><span class="flab">Jenis perjalanan</span><select id="fMode"></select></label>
+      <div class="fgroup"><span class="flab">Tahun kunjungan</span><span class="yr"><select id="fY0" aria-label="Tahun awal"></select>–<select id="fY1" aria-label="Tahun akhir"></select></span></div>
+      <label class="fgroup check"><input type="checkbox" id="fDup"><span title="Kecualikan 3.722 transaksi yang identik kecuali TransactionId">Tanpa duplikat</span></label>
+      <button class="btn ghost" id="fReset" type="button">Reset</button>
+    </div>
+
+    <h3 class="rm"><span>RM1</span> Distribusi transaksi kunjungan</h3>
+    <div class="grid g2">
+      <article class="card"><h4 id="tShare">Pangsa transaksi per destinasi</h4><div id="cShare" class="bars"></div><p class="note">Jumlah transaksi (ulasan) dan persentasenya terhadap total pada filter aktif.</p><div class="conc" id="cConc"></div></article>
+      <article class="card"><h4 id="tTrend">Tren transaksi per tahun</h4><div class="fig"><canvas id="cTrend"></canvas></div></article>
+      <article class="card span2"><h4 id="tTop">Objek wisata terpopuler</h4><div id="cTop" class="bars cols"></div></article>
+    </div>
+
+    <h3 class="rm"><span>RM2</span> Tingkat kepuasan wisatawan</h3>
+    <div class="grid g2">
+      <article class="card"><h4 id="tSat">Kepuasan per destinasi</h4><div id="cSat" class="sat"></div><p class="note">Puas = rating 4–5. Garis tipis menandai rata-rata keseluruhan.</p></article>
+      <article class="card"><h4>Sebaran rating 1–5</h4><div id="cDist" class="dist"></div>
+        <div class="legend" id="lDist"></div></article>
+    </div>
+
+    <h3 class="rm"><span>RM3</span> Apakah yang ramai juga paling memuaskan?</h3>
+    <div class="grid g2w">
+      <article class="card"><h4 id="tScatter">Ramai vs puas per objek</h4><div class="fig tall"><canvas id="cScatter"></canvas></div>
+        <div class="legend" id="lScatter"></div></article>
+      <article class="card insight" id="rm3Box"></article>
+    </div>
+
+    <h3 class="rm"><span>RM4</span> Karakteristik kunjungan</h3>
+    <div class="grid g2">
+      <article class="card"><h4 id="tMonth">Pola kunjungan bulanan</h4><div class="fig"><canvas id="cMonth"></canvas></div></article>
+      <article class="card"><h4 id="tMode">Jenis perjalanan</h4><div id="cMode" class="bars"></div><p class="note">Panjang batang = jumlah transaksi; angka kanan = % puas.</p></article>
+      <article class="card"><h4 id="tOrigin">Asal wisatawan per destinasi</h4><div id="cOrigin" class="stack100"></div><div class="legend" id="lOrigin"></div></article>
+      <article class="card"><h4 id="tCountry">Negara asal teratas</h4><div id="cCountry" class="bars"></div></article>
+      <article class="card span2"><h4 id="tCatDest">Kategori objek per destinasi</h4><div id="cCatDest" class="stack100"></div><div class="legend" id="lCat"></div></article>
+    </div>
+
+    <h3 class="rm"><span>Data</span> Semua objek wisata</h3>
+    <article class="card">
+      <div class="tbar"><input type="search" id="tSearch" placeholder="Cari objek wisata…" aria-label="Cari objek wisata"><span class="note" id="tCount"></span></div>
+      <div class="scroll"><table class="tbl" id="objTable"><thead><tr>
+        <th data-k="name">Objek wisata</th><th data-k="dest">Destinasi</th><th data-k="cat">Kategori</th>
+        <th data-k="n" class="num">Transaksi</th><th data-k="avg" class="num">Rata rating</th><th data-k="puas" class="num">% puas</th><th data-k="dom" class="num">% domestik</th><th data-k="cluster">Klaster</th>
+      </tr></thead><tbody></tbody></table></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ REKOMENDASI ============ -->
+<section class="band" id="rekomendasi">
+  <div class="wrap">
+    <div class="reco">
+      <form class="reco-form" id="recoForm">
+        <p class="kicker light">Sistem rekomendasi</p>
+        <h2>Cari objek yang paling memuaskan wisatawan seperti kamu</h2>
+        <p>Skor dihitung dari % wisatawan serupa (musim & jenis perjalanan sama) yang memberi rating 4–5, dikoreksi rata-rata Bayesian.</p>
+        <label>Bulan kunjungan<select id="rMonth"></select></label>
+        <label>Jenis perjalanan<select id="rMode"></select></label>
+        <label>Kategori objek<select id="rCat"></select></label>
+        <details class="adv"><summary>Pengaturan lanjutan</summary>
+          <label>Bobot penyeimbang <i>m</i> = <output id="rMOut">20</output><input type="range" id="rM" min="5" max="60" step="5" value="20"></label>
+          <label>Objek per destinasi<select id="rTop"><option>2</option><option selected>3</option><option>5</option></select></label>
+        </details>
+        <button class="btn orange" type="submit">Tampilkan Rekomendasi</button>
+      </form>
+      <div class="reco-out" id="recoOut" aria-live="polite"></div>
+    </div>
+
+    <div class="grid g2 how">
+      <article class="card">
+        <h4>Cara kerja skor</h4>
+        <p class="formula">Skor = (n × p<sub>serupa</sub> + m × p<sub>objek</sub>) ÷ (n + m)</p>
+        <ul class="plain">
+          <li><b>n</b> — jumlah ulasan wisatawan serupa (musim dan jenis perjalanan sama).</li>
+          <li><b>p<sub>serupa</sub></b> — % puas wisatawan serupa; <b>p<sub>objek</sub></b> — % puas umum objek, juga ditarik ke rata-rata keseluruhan bila ulasannya sedikit.</li>
+          <li><b>m</b> — bobot penyeimbang (default 20). Skor destinasi = rata-rata 3 skor objek terbaiknya.</li>
+          <li>Musim: Akhir Tahun (Des–Jan), Libur Pertengahan Tahun (Jun–Agu), Reguler (bulan lain).</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h4 id="tEval">Evaluasi: latih 2013–2017, uji 2018–2019</h4>
+        <div id="cEval" class="bars"></div>
+        <p class="note" id="evalNote"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KLASTER ============ -->
+<section class="band sage" id="klaster">
+  <div class="wrap">
+    <div class="sec-h"><div><p class="kicker">K-Means · k = 5</p><h2>Lima tipe objek wisata</h2></div></div>
+    <p class="sub">Dikelompokkan dari log jumlah transaksi, % puas, dan % wisatawan domestik (distandardisasi z-score). Angka dihitung dari seluruh data.</p>
+    <div class="clusters" id="clusters"></div>
+  </div>
+</section>
+
+<!-- ============ BANNER ============ -->
+<section class="wrap">
+  <div class="banner">
+    <svg class="banner-art" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="600" height="300" fill="#2B4A6B"/>
+      <circle cx="420" cy="70" r="26" fill="#FFE9C2"/>
+      <g fill="#fff" opacity=".9"><circle cx="100" cy="60" r="1.6"/><circle cx="180" cy="34" r="1.2"/><circle cx="260" cy="80" r="1.4"/><circle cx="520" cy="40" r="1.2"/><circle cx="330" cy="30" r="1"/></g>
+      <path d="M0 220 L140 120 L210 150 L300 70 Q318 58 336 70 L460 170 L600 140 V300 H0Z" fill="#5C6E7E"/>
+      <path d="M300 70 Q318 58 336 70 L326 84 L318 76 L310 86Z" fill="#E7ECEF"/>
+      <path d="M90 250 Q150 175 220 180 Q250 150 285 182 Q330 170 380 250Z" fill="#8A7A6A"/>
+      <ellipse cx="236" cy="186" rx="40" ry="10" fill="#4E4136"/>
+      <g fill="#fff" opacity=".7"><circle cx="236" cy="168" r="12"/><circle cx="250" cy="150" r="15"/><circle cx="272" cy="134" r="11"/></g>
+      <path d="M0 250 Q300 225 600 250 V300 H0Z" fill="#D9C3A0"/>
+    </svg>
+    <div class="banner-in">
+      <p class="kicker light">Permata tersembunyi</p>
+      <h2 id="gemTitle">Sepi, tapi paling memuaskan</h2>
+      <p id="gemText"></p>
+      <a class="btn orange" href="#klaster">Lihat tipologi objek →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TENTANG / FOOTER ============ -->
+<footer class="foot band" id="tentang">
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#beranda"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--forest2)"/><rect x="15" y="15" width="4.6" height="8" rx="1.4" fill="#F6B26B"/><rect x="21.7" y="11" width="4.6" height="12" rx="1.4" fill="#F29A45"/><rect x="28.4" y="6.5" width="4.6" height="16.5" rx="1.4" fill="var(--orange)"/><g fill="#fff" transform="rotate(-10 24 34)"><path d="M9.5 32.4H35.5Q41.5 32.4 41.5 34Q41.5 35.6 35.5 35.6H9.5Q8 34 9.5 32.4Z"/><path d="M19.5 32.6 14.6 25.6H18.2L26.6 32.6Z"/><path d="M19.5 35.4 14.6 42.4H18.2L26.6 35.4Z"/><path d="M10.6 32.6 8.4 28.6H10.4L13.8 32.6Z"/><path d="M10.6 35.4 8.4 39.4H10.4L13.8 35.4Z"/></g></svg><span><b>Data Trip</b><small>Final Project ADS</small></span></a>
+        <p class="note">Analisis data pariwisata Bali, Malang, dan Yogyakarta berbasis data TripAdvisor (9 tabel sumber, 52.930 transaksi 2013–2022).</p>
+      </div>
+      <div><h5>Rumusan masalah</h5><ul class="plain"><li><a href="#dashboard">RM1 · Distribusi transaksi</a></li><li><a href="#dashboard">RM2 · Kepuasan</a></li><li><a href="#dashboard">RM3 · Ramai vs puas</a></li><li><a href="#dashboard">RM4 · Karakteristik</a></li></ul></div>
+      <div><h5>Pembersihan data</h5><ul class="plain"><li>Tidak ada baris dihapus (100% dipertahankan)</li><li>Placeholder “-” → Unknown</li><li>Koreksi Georgia (negara bagian AS) → United States</li><li id="dupLi">Kemungkinan duplikat ditandai</li></ul></div>
+      <div><h5>Batasan</h5><ul class="plain"><li>Data hanya tahun & bulan, tanpa tanggal</li><li>Transaksi 2020–2022 sangat sedikit (COVID)</li><li>Rekomendasi tidak memperhitungkan harga, jarak, kapasitas</li></ul></div>
+    </div>
+    <p class="copy">© <span id="yr"></span> Data Trip · Sumber data: TripAdvisor (repositori FinalProjectADS)</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
